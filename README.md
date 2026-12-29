@@ -18,7 +18,7 @@
 
 > 必须通过 HTTP 访问（本地预览地址或 GitHub Pages），不要直接双击 `index.html` 以 `file://` 打开，否则浏览器会拦截题库 JSON 请求。
 
-已打包可直接上传任意静态托管的压缩包：`dist/zhuanan-quiz-static-v1.zip`（约 127 KB，解压后为 `zhuanan-quiz/` 目录，含页面、5 个分章 JSON 与本说明）。
+已打包可直接上传任意静态托管的扩题版压缩包：`dist/zhuanan-quiz-static-v2.zip`（约 278 KB，解压后为 `zhuanan-quiz/` 目录，含页面、5 个分章 JSON 共 3510 题与本说明）。旧版 1078 题压缩包已移除。
 
 ## 题库规模与覆盖
 
