@@ -4,6 +4,10 @@
 
 ## 立即预览
 
+**线上地址（GitHub Pages，已上线）：https://xiaoma1457.github.io/zhuanan-quiz/**
+
+仓库：https://github.com/xiaoma1457/zhuanan-quiz
+
 本地预览服务已启动：**http://127.0.0.1:8787/**
 
 以后需要重新启动时，双击工作区根目录的 `开始本地预览.cmd`，或在终端运行：
@@ -101,24 +105,25 @@ $py='C:\Users\86156\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\py
 
 > `browser_test.mjs` 会临时占用 8789 / 9339 端口启动自己的服务与无头 Edge，结束后自动清理；不影响 8787 的预览服务。
 
-## 上线 GitHub Pages（待确认后执行）
+## 上线 GitHub Pages（已上线）
 
-当前仅完成本地预览，**尚未上传任何内容到 GitHub**。确认预览后，部署需要：
+站点已部署到 **https://xiaoma1457.github.io/zhuanan-quiz/**（仓库 `xiaoma1457/zhuanan-quiz`，Public，Pages 源为 `main` 分支根目录）。2026-12-29 部署核对结果：
 
-1. 一个 GitHub 账号与仓库名（例如 `zhuanan-quiz`）。
-2. 授权方式：本机没有 `gh` / `git`，可用最小权限的 Personal Access Token（对目标仓库的 Contents 读写权限；经典令牌为 `repo` 范围）通过 GitHub REST API 推送，部署完成后建议撤销令牌。
-3. 若账号/网络访问 GitHub 受限，也可改用其他静态托管（纯静态文件夹可直接放 Gitee Pages、对象存储静态网站、自有服务器等）。
+- 仓库文件已上传：`index.html`、`d/ch1.json`–`d/ch5.json`、`README.md`、`.nojekyll`。
+- `index.html` 与 5 个分章 JSON 线上均返回 HTTP 200，`Content-Length` 与 SHA-256 均与本地文件逐字节一致。
+- 线上 Edge 真浏览器 360×800 移动视口冒烟测试 **8 passed / 0 failed**：HTTPS 首页启动、显示 1078 题 / 5 章、无横向溢出、随机组卷 20 题并渲染 4 个选项、运行时异常 0 条。日志见 `work/live-smoke.log`，截图见 `work/shots/live-quiz-360.png`。
+- 本次部署通过 GitHub REST API 完成（本机无 `gh` / `git`）；用于部署的令牌在完成后应立即在 https://github.com/settings/personal-access-tokens 撤销，工作区中的 `github_token.txt` 也应删除。
 
-**公开性提醒**：GitHub 免费账号的 Pages 仓库必须公开，题库 JSON 中含讲义原文摘录；原讲义页脚标注有版权声明，上线前请确认你是否有权公开分享这些原文片段，或改用私有/仅自己可见的托管方式。
-
-部署脚本已准备好并做过本地 `--dry-run`（不联网、不打印令牌）：拿到授权后执行
+重新部署或更新时可先设置只具备 Contents 读写权限的令牌（开启 Pages 需在网页设置中操作，或给令牌 Pages 读写权限）：
 
 ```powershell
 $env:GITHUB_TOKEN = '<最小权限 PAT>'
 & $py tools\deploy_github.py --owner <GitHub用户名> --repo zhuanan-quiz
 ```
 
-脚本会校验令牌、在需要时创建公开仓库、逐个上传 8 个文件并核对 git blob sha1、启用 Pages、轮询构建到 `built`，最后下载线上 `index.html` 与 5 个章节 JSON 比对 sha256。
+脚本会校验令牌、在需要时创建公开仓库、逐个上传 8 个文件并核对 git blob sha1、尝试启用 Pages、轮询构建到 `built`，最后下载线上 `index.html` 与 5 个章节 JSON 比对 sha256。若令牌没有 Pages 管理权限（上传成功但返回 403），在仓库 Settings → Pages 中选择 `main` / `/(root)` 保存即可。
+
+**公开性提醒**：GitHub 免费账号的 Pages 仓库必须公开，题库 JSON 中含讲义原文摘录；原讲义页脚标注有版权声明，请确认你有权公开分享这些原文片段，或改用私有/仅自己可见的托管方式。
 
 ## 更新题库
 
