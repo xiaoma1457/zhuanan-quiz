@@ -107,21 +107,21 @@ $py='C:\Users\86156\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\py
 
 ## 上线 GitHub Pages（已上线）
 
-站点已部署到 **https://xiaoma1457.github.io/zhuanan-quiz/**（仓库 `xiaoma1457/zhuanan-quiz`，Public，Pages 源为 `main` 分支根目录）。2026-12-29 部署核对结果：
+站点已部署到 **https://xiaoma1457.github.io/zhuanan-quiz/**（仓库 `xiaoma1457/zhuanan-quiz`，Public，Pages 源为 `main` 分支根目录）。2026-12-29 首次上线；题库扩至 3510 题后已重新推送并复核：
 
 - 仓库文件已上传：`index.html`、`d/ch1.json`–`d/ch5.json`、`README.md`、`.nojekyll`。
-- `index.html` 与 5 个分章 JSON 线上均返回 HTTP 200，`Content-Length` 与 SHA-256 均与本地文件逐字节一致。
-- 线上 Edge 真浏览器 360×800 移动视口冒烟测试 **8 passed / 0 failed**：HTTPS 首页启动、显示 1078 题 / 5 章、无横向溢出、随机组卷 20 题并渲染 4 个选项、运行时异常 0 条。日志见 `work/live-smoke.log`，截图见 `work/shots/live-quiz-360.png`。
+- 扩题版上传后 `index.html` 与 5 个分章 JSON（共约 1.72 MB）线上均返回 HTTP 200，`Content-Length` 与 SHA-256 均与本地文件逐字节一致。
+- 线上 Edge 真浏览器 360×800 移动视口冒烟测试 **8 passed / 0 failed**：HTTPS 首页启动、显示 3510 题 / 5 章、无横向溢出、随机组卷 20 题并渲染 4 个选项、运行时异常 0 条。日志见 `work/live-smoke.log`，截图见 `work/shots/live-quiz-360.png`。
 - 本次部署通过 GitHub REST API 完成（本机无 `gh` / `git`）；用于部署的令牌在完成后应立即在 https://github.com/settings/personal-access-tokens 撤销，工作区中的 `github_token.txt` 也应删除。
 
-重新部署或更新时可先设置只具备 Contents 读写权限的令牌（开启 Pages 需在网页设置中操作，或给令牌 Pages 读写权限）：
+首次部署用 `tools/deploy_github.py`（可创建仓库并尝试启用 Pages；开启 Pages 也可能需要在网页设置中操作）。日常更新内容用 `tools/update_github.py`，只需 Contents 读写权限，更新后自动轮询线上哈希：
 
 ```powershell
 $env:GITHUB_TOKEN = '<最小权限 PAT>'
-& $py tools\deploy_github.py --owner <GitHub用户名> --repo zhuanan-quiz
+& $py tools\update_github.py --owner xiaoma1457 --repo zhuanan-quiz
 ```
 
-脚本会校验令牌、在需要时创建公开仓库、逐个上传 8 个文件并核对 git blob sha1、尝试启用 Pages、轮询构建到 `built`，最后下载线上 `index.html` 与 5 个章节 JSON 比对 sha256。若令牌没有 Pages 管理权限（上传成功但返回 403），在仓库 Settings → Pages 中选择 `main` / `/(root)` 保存即可。
+脚本会逐个更新有变化的文件并核对 git blob sha1，然后下载线上 `index.html` 与 5 个章节 JSON 比对 sha256。
 
 **公开性提醒**：GitHub 免费账号的 Pages 仓库必须公开，题库 JSON 中含讲义原文摘录；原讲义页脚标注有版权声明，请确认你有权公开分享这些原文片段，或改用私有/仅自己可见的托管方式。
 
