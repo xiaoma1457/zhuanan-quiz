@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f766e">
-<title>注安技术 · 原文刷题</title>
+<title>注安原文题库 · 原文刷题</title>
 <style>
 :root{
   --bg:#f1f6f4;
@@ -125,6 +125,7 @@ body.in-quiz .tabbar{display:none}
 .c3 .chno{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
 .c4 .chno{background:linear-gradient(135deg,#ef4444,#dc2626)}
 .c5 .chno{background:linear-gradient(135deg,#10b981,#059669)}
+.c6 .chno{background:linear-gradient(135deg,#0891b2,#0e7490)}
 .chinfo{flex:1;min-width:0}
 .chname{font-size:16px;font-weight:800;line-height:1.35;color:#123334}
 .chmeta{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -311,8 +312,8 @@ body.in-quiz .tabbar{display:none}
           <span class="pill">注册安全工程师</span>
           <span class="pill">纯单选</span>
         </div>
-        <h1>安全生产技术基础</h1>
-        <p class="hero-sub">贾若冰技术科目讲义 · 原文题库 · 共 <span id="homeTotal">—</span> 题</p>
+        <h1>注安 · 原文题库</h1>
+        <p class="hero-sub">技术基础 + 法律法规 · 原文单选 · 共 <span id="homeTotal">—</span> 题</p>
         <div class="hero-stats">
           <div class="hero-stat"><b id="homeAnswered">0</b><span>累计答题</span></div>
           <div class="hero-stat"><b id="homeAcc">—</b><span>正确率</span></div>
@@ -330,7 +331,7 @@ body.in-quiz .tabbar{display:none}
         </div>
       </div>
 
-      <div class="section-head"><h2>按章节练习</h2><span>随机抽题 · 错题优先</span></div>
+      <div class="section-head"><h2>按科目 / 章节练习</h2><span>随机抽题 · 错题优先</span></div>
       <div id="chapterList" class="chapter-list"></div>
 
       <div class="section-head"><h2>自选组卷</h2><span>范围与题量</span></div>
@@ -343,6 +344,7 @@ body.in-quiz .tabbar{display:none}
           <button type="button" class="chip" data-pick-range="3">特种设备</button>
           <button type="button" class="chip" data-pick-range="4">防火防爆</button>
           <button type="button" class="chip" data-pick-range="5">危化品</button>
+          <button type="button" class="chip" data-pick-range="6">法律法规</button>
         </div>
         <div class="field-label">题量</div>
         <div class="chips" role="group" aria-label="题量">
@@ -393,15 +395,15 @@ body.in-quiz .tabbar{display:none}
 
       <div class="section-head"><h2>题库说明</h2><span>原文出处可查</span></div>
       <div class="panel">
-        <h3>2026 安全技术 · 贾若冰讲义</h3>
-        <p>五章覆盖：机械安全技术、电气安全技术、特种设备安全技术、防火防爆安全技术、危险化学品安全基础知识。</p>
+        <h3>2026 注安讲义 · 原文题库</h3>
+        <p>已收录：技术基础五章（机械、电气、特种设备、防火防爆、危险化学品）以及独立科目《安全生产法律法规》；管理与法规分开，后续可独立扩展。</p>
         <ul class="about-list">
           <li>纯单项选择，每题 4 个选项、1 个正确答案。</li>
           <li>题干依据讲义原文，答后展示逐字原文依据与原 PDF 页码。</li>
           <li>题库共 <b id="meTotal">—</b> 题，纯前端静态站点，无账号、无后端。</li>
         </ul>
       </div>
-      <p class="footnote">注安技术 · 原文刷题 · v1</p>
+      <p class="footnote">注安原文题库 · 原文刷题 · v2</p>
     </section>
 
     <!-- ================= 做题 ================= -->
@@ -428,8 +430,8 @@ body.in-quiz .tabbar{display:none}
 </div>
 <noscript><div style="max-width:600px;margin:0 auto;padding:24px 16px;background:#b91c1c;color:#fff;font-size:15px;line-height:1.7">需要启用 JavaScript 才能加载题库和做题。</div></noscript>
 <script>
-var CHAPTERS = [{"id":1,"name":"机械安全技术","label":"第一章 机械安全技术","short":"机械","desc":"机械基础 · 机床砂轮机 · 冲压剪切 · 木工 · 铸造锻造 · 人机工程 · 工业机器人","total":836},{"id":2,"name":"电气安全技术","label":"第二章 电气安全技术","short":"电气","desc":"电击电伤 · 绝缘接地 · 特低电压与漏保 · 电气防火防爆 · 防雷防静电 · 电气装置与仪表","total":894},{"id":3,"name":"特种设备安全技术","label":"第三章 特种设备安全技术","short":"特种设备","desc":"锅炉 · 气瓶 · 压力容器与管道 · 起重机械 · 场内车辆 · 客运索道 · 大型游乐设施","total":923},{"id":4,"name":"防火防爆安全技术","label":"第四章 防火防爆安全技术","short":"防火防爆","desc":"火灾爆炸机理 · 防火防爆技术 · 烟花爆竹 · 民用爆炸物品 · 消防设施与器材","total":493},{"id":5,"name":"危险化学品安全基础知识","label":"第五章 危险化学品安全基础知识","short":"危化品","desc":"分类与危害 · 燃烧爆炸危害 · 控制防护 · 储存运输包装 · 经营安全 · 泄漏处置 · 个体防护","total":364}];
-var BUILD_VER = '20261229102647';
+var CHAPTERS = [{"id":1,"name":"机械安全技术","label":"第一章 机械安全技术","short":"机械","desc":"机械基础 · 机床砂轮机 · 冲压剪切 · 木工 · 铸造锻造 · 人机工程 · 工业机器人","total":836},{"id":2,"name":"电气安全技术","label":"第二章 电气安全技术","short":"电气","desc":"电击电伤 · 绝缘接地 · 特低电压与漏保 · 电气防火防爆 · 防雷防静电 · 电气装置与仪表","total":894},{"id":3,"name":"特种设备安全技术","label":"第三章 特种设备安全技术","short":"特种设备","desc":"锅炉 · 气瓶 · 压力容器与管道 · 起重机械 · 场内车辆 · 客运索道 · 大型游乐设施","total":923},{"id":4,"name":"防火防爆安全技术","label":"第四章 防火防爆安全技术","short":"防火防爆","desc":"火灾爆炸机理 · 防火防爆技术 · 烟花爆竹 · 民用爆炸物品 · 消防设施与器材","total":493},{"id":5,"name":"危险化学品安全基础知识","label":"第五章 危险化学品安全基础知识","short":"危化品","desc":"分类与危害 · 燃烧爆炸危害 · 控制防护 · 储存运输包装 · 经营安全 · 泄漏处置 · 个体防护","total":364},{"id":6,"name":"安全生产法律法规","label":"安全生产法律法规","short":"法律法规","desc":"国家政策 · 安全生产法 · 单行法律 · 相关法律 · 行政法规 · 部门规章（独立科目，不分章节）","total":4195}];
+var BUILD_VER = '20261229173652';
 (function(){
 'use strict';
 
@@ -727,6 +729,7 @@ function pickQuestions(pool, n, cfg){
 function titleFor(cfg, n){
   if(cfg.mode === 'redo') return '本组错题重练 · ' + n + ' 题';
   if(cfg.mode === 'wrong') return '错题重练 · ' + n + ' 题';
+  if(cfg.ch === 6) return '法律法规 · ' + n + ' 题';
   if(cfg.ch) return '第' + cfg.ch + '章 · ' + n + ' 题';
   return '随机组卷 · ' + n + ' 题';
 }
